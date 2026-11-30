@@ -1,6 +1,26 @@
-emp = {}
-emp =[
-    {},
-    {},
-    {}
+[
+    {
+        "id": 101,
+        "name": "Ram",
+        "dept": "HR",
+        "sal": 450000
+    },
+    {
+        "id": 102,
+        "name": "Hari Kumar",
+        "dept": "IT",
+        "sal": 600000
+    },
+    {
+        "id": 301,
+        "name": "Varun",
+        "dept": "Finance",
+        "sal": 40000
+    },
+    {
+        "id": 301,
+        "name": "Varun",
+        "dept": "Finance",
+        "sal": 40000
+    }
 ]
