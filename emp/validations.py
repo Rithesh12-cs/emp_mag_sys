@@ -25,27 +25,25 @@ def validate_employee(employee):
     if not isinstance(employee, dict):
         return ["Employee must be a dictionary"]
 
-    required_fields = {
-        "id",
-        "name",
-        "department",
-        "salary"
-    }
+    if "id" not in employee:
+        errors.append("id is required")
+    if "name" not in employee:
+        errors.append("name is required")
 
-    missing_fields = required_fields - employee.keys()
+    department = employee.get("department", employee.get("dept"))
+    salary = employee.get("salary", employee.get("sal"))
 
-    for field in missing_fields:
-        errors.append(f"{field} is required")
+    if department is None:
+        errors.append("department is required")
+    if salary is None:
+        errors.append("salary is required")
 
     if "id" in employee and not validate_id(employee["id"]):
         errors.append("Invalid employee ID")
-
     if "name" in employee and not validate_name(employee["name"]):
         errors.append("Invalid employee name")
-
-    if "department" in employee and not validate_dept(employee["department"]):
+    if department is not None and not validate_dept(department):
         errors.append("Invalid department")
-
-    if "salary" in employee and not validate_salary(employee["salary"]):
+    if salary is not None and not validate_salary(salary):
         errors.append("Invalid salary")
     return errors

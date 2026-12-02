@@ -1,49 +1,49 @@
-import json
+from utils.file_handlers import DATA_FILE, load_employees, save_employees
 
-with open("data/emps.json" , "r") as file:
-    emp = json.load(file)
 
-def add_emp(new_Emp):
-    # new_Emp = {
-    #     "id" :  301, 
-    #     "name" : "Varun" ,
-    #     "dept" : "Finance" , 
-    #     "sal" : 40000 
-    # }
-    emp.append(new_Emp)
+emp = load_employees(DATA_FILE)
 
-    with open("data/emps.json" ,"w") as f:
-        json.dump(emp , f,indent=4)
 
+def display():
     return emp
 
+
+def add_emp(new_emp):
+    emp.append(new_emp)
+    save_employees(emp, DATA_FILE)
+    return emp
+
+
 def search(empid):
-    for i in range(len(emp)):
-        if empid == emp[i]["id"]:
-            return emp[i]["id"], emp[i]["name"], emp[i]["dept"], emp[i]["sal"]
-       
+    for employee in emp:
+        if empid == employee["id"]:
+            return (
+                employee["id"],
+                employee["name"],
+                employee["dept"],
+                employee["sal"],
+            )
+
     return "ID not Found"
 
-def update(empid, nn,nd,ns):
-    for i in range(len(emp)):
-        if empid == emp[i]["id"]:
-            emp[i]["name"] = nn 
-            emp[i]["dept"] = nd 
-            emp[i]["sal"] = ns
 
-    with open("data/emps.json" ,"w") as f:
-        json.dump(emp , f,indent=4)
-        return "Updated Successfully"
+def update(empid, name, department, salary):
+    for employee in emp:
+        if empid == employee["id"]:
+            employee["name"] = name
+            employee["dept"] = department
+            employee["sal"] = salary
+            save_employees(emp, DATA_FILE)
+            return "Updated Successfully"
+
     return "ID not Found"
+
 
 def delete(empid):
-    for i in range(len(emp)):
-        if empid==emp[i]["id"]:
-            emp.pop(i)
+    for index, employee in enumerate(emp):
+        if empid == employee["id"]:
+            emp.pop(index)
+            save_employees(emp, DATA_FILE)
+            return "Deleted Successfully"
 
-            with open("data/emps.json" ,"w") as ff:
-                json.dump(emp,ff,indent=4)
-
-            return  "Deleted Successfully"
-
-    return "ID not found"
+    return "ID not Found"
